@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Raj Furnishing – Premium Home Furnishing</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ════════════════════════════════
+   ROOT & RESET
+════════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#c9a85c;
+  --gold2:#e2c97e;
+  --gold3:#a8864a;
+  --bg:#f8f5f0;
+  --bg2:#ffffff;
+  --bg3:#f2ede6;
+  --bg4:#ebe5dc;
+  --border:rgba(180,140,80,0.22);
+  --border2:rgba(180,140,80,0.45);
+  --text:#1a1209;
+  --text2:#5a4a38;
+  --text3:#9a8a78;
+  --white:#1a1209;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Raleway',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+/* ════════════════════════════════
+   SCROLLBAR
+════════════════════════════════ */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg3);}
+::-webkit-scrollbar-thumb{background:var(--gold3);border-radius:2px;}
+
+/* ════════════════════════════════
+   NAV
+════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  height:68px;
+  background:rgba(248,245,240,0.96);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;
+}
+.nav-inner{
+  max-width:1320px;margin:0 auto;width:100%;padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.55rem;font-weight:600;letter-spacing:0.04em;
+  color:var(--text);cursor:pointer;text-decoration:none;
+  display:flex;align-items:center;gap:0.25rem;
+}
+.logo em{font-style:italic;color:var(--gold);}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center;}
+.nav-links a{
+  font-size:0.75rem;font-weight:500;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--text2);
+  text-decoration:none;cursor:pointer;
+  transition:color .25s;
+  position:relative;padding-bottom:3px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:1px;background:var(--gold);transition:width .3s;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-cta{
+  background:transparent;border:1px solid var(--gold);
+  color:var(--gold);
+  padding:.45rem 1.3rem;font-family:'Raleway',sans-serif;
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;transition:all .3s;
+}
+.nav-cta:hover{background:var(--gold);color:var(--bg);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--text);}
+
+/* ════════════════════════════════
+   PAGES
+════════════════════════════════ */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ════════════════════════════════
+   HERO
+════════════════════════════════ */
+.hero{
+  position:relative;height:100vh;min-height:600px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-video{
+  position:absolute;inset:0;
+}
+.hero-video video{width:100%;height:100%;object-fit:cover;}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.5) 50%,rgba(0,0,0,.65) 100%);
+}
+/* grain texture */
+.hero-grain{
+  position:absolute;inset:0;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;padding:0 1.5rem;max-width:860px;
+  animation:heroUp .9s ease both;
+}
+.hero-badge{
+  display:inline-block;
+  font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(201,168,92,.4);
+  padding:.3rem 1.4rem;margin-bottom:1.6rem;
+}
+.hero-content h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.6rem,6vw,5rem);
+  font-weight:700;line-height:1.1;
+  color:var(--white);letter-spacing:.02em;
+  margin-bottom:1.8rem;
+  text-transform:uppercase;
+}
+.hero-content h1 em{
+  display:block;font-style:italic;font-weight:400;
+  color:var(--gold);font-size:.9em;text-transform:none;
+}
+.hero-content p{
+  font-size:.95rem;color:rgba(255,255,255,.72);
+  line-height:1.8;max-width:520px;margin:0 auto 2.2rem;
+}
+.btn-hero{
+  display:inline-block;
+  background:var(--gold);color:var(--bg);
+  padding:.85rem 2.4rem;
+  font-family:'Raleway',sans-serif;font-size:.75rem;
+  font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  border:2px solid var(--gold);cursor:pointer;
+  transition:all .3s;text-decoration:none;
+  margin:.3rem;
+}
+.btn-hero:hover{background:transparent;color:var(--gold2);}
+.btn-hero-out{
+  display:inline-block;
+  background:transparent;color:var(--white);
+  padding:.85rem 2.4rem;
+  font-family:'Raleway',sans-serif;font-size:.75rem;
+  font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.4);cursor:pointer;
+  transition:all .3s;text-decoration:none;margin:.3rem;
+}
+.btn-hero-out:hover{border-color:var(--gold);color:var(--gold);}
+/* Video ctrl */
+.vid-ctrl{
+  position:absolute;bottom:2.2rem;right:2.2rem;z-index:10;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);
+  backdrop-filter:blur(8px);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .3s;
+}
+.vid-ctrl:hover{background:rgba(201,168,92,.3);border-color:var(--gold);}
+.vid-ctrl svg{width:14px;height:14px;fill:white;}
+/* scroll line */
+.scroll-down{
+  position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);
+  z-index:10;display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:rgba(255,255,255,.4);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
+}
+.scroll-line{
+  width:1px;height:42px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:scrollBounce 2s ease-in-out infinite;
+}
+@keyframes scrollBounce{0%,100%{opacity:.3;transform:scaleY(.5);}50%{opacity:1;transform:scaleY(1);}}
+@keyframes heroUp{from{opacity:0;transform:translateY(36px);}to{opacity:1;transform:translateY(0);}}
+
+/* ════════════════════════════════
+   SECTION COMMONS
+════════════════════════════════ */
+.section{padding:5rem 2rem;}
+.wrap{max-width:1320px;margin:0 auto;}
+.sec-label{
+  font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.6rem;display:block;
+}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3.5vw,2.6rem);
+  font-weight:600;color:var(--text);line-height:1.2;
+}
+.sec-title em{font-style:italic;color:var(--gold);}
+.sec-head{
+  display:flex;justify-content:space-between;
+  align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;
+}
+.link-gold{
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);text-decoration:none;cursor:pointer;
+  border-bottom:1px solid rgba(201,168,92,.35);padding-bottom:2px;
+  background:none;border-left:none;border-right:none;border-top:none;
+  font-family:'Raleway',sans-serif;transition:color .25s;
+}
+.link-gold:hover{color:var(--gold2);}
+
+/* ════════════════════════════════
+   CATEGORY CARDS (HOME)
+════════════════════════════════ */
+.cat-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+  gap:1px;
+  border:1px solid var(--border);
+}
+.cat-card{
+  background:var(--bg2);
+  padding:2rem 1rem 1.6rem;
+  text-align:center;cursor:pointer;
+  transition:background .3s;
+  border:1px solid transparent;
+  position:relative;overflow:hidden;
+}
+.cat-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:var(--gold);
+  transform:scaleX(0);transition:transform .35s;
+}
+.cat-card:hover{background:var(--bg3);border-color:var(--border);}
+.cat-card:hover::after{transform:scaleX(1);}
+.cat-img{
+  width:64px;height:64px;border-radius:50%;
+  background:#fff;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;margin:0 auto 1rem;
+  transition:border-color .3s;
+}
+.cat-card:hover .cat-img{border-color:var(--gold);}
+.cat-name{
+  font-size:.82rem;font-weight:500;letter-spacing:.04em;
+  color:var(--text);display:block;margin-bottom:.35rem;
+}
+.cat-cta{
+  font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);
+}
+
+/* ── HERO FORM ── */
+.hero-form-wrap{
+  width:100%;max-width:860px;margin-top:2.5rem;
+  background:rgba(10,8,5,0.55);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(201,168,92,0.3);
+  padding:1.4rem 1.6rem;
+}
+.hero-form-label{
+  font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(201,168,92,0.8);margin-bottom:.9rem;display:block;
+}
+.hero-form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr 1.2fr auto;
+  gap:.8rem;align-items:end;
+}
+.hero-fg label{
+  display:block;font-size:.62rem;letter-spacing:.1em;
+  text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:.35rem;
+}
+.hero-fg input,.hero-fg select{
+  width:100%;padding:.65rem .9rem;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(201,168,92,.25);
+  color:#fff;font-family:'Raleway',sans-serif;font-size:.84rem;
+  outline:none;transition:border-color .25s;
+  -webkit-appearance:none;
+}
+.hero-fg input::placeholder{color:rgba(255,255,255,.4);}
+.hero-fg input:focus,.hero-fg select:focus{border-color:var(--gold);}
+.hero-fg select option{background:#1a1209;color:#fff;}
+.hero-submit{
+  padding:.65rem 1.6rem;
+  background:var(--gold);color:#0a0a0a;
+  font-family:'Raleway',sans-serif;font-size:.72rem;
+  font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  border:2px solid var(--gold);cursor:pointer;transition:all .3s;
+  white-space:nowrap;height:fit-content;
+}
+.hero-submit:hover{background:transparent;color:var(--gold2);}
+.hero-form-success{
+  display:none;margin-top:.8rem;
+  font-size:.78rem;color:var(--gold2);letter-spacing:.06em;
+}
+@media(max-width:768px){
+  .hero-form-row{grid-template-columns:1fr 1fr;}
+  .hero-submit{grid-column:1/3;}
+}
+@media(max-width:480px){
+  .hero-form-row{grid-template-columns:1fr;}
+  .hero-submit{grid-column:1;}
+}
+.brands-wrap{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:2.2rem 0;overflow:hidden;
+}
+.brands-label{
+  text-align:center;font-size:.65rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--text3);margin-bottom:1.6rem;
+}
+.brands-track{
+  display:flex;gap:0;
+  animation:marquee 24s linear infinite;
+  width:max-content;
+}
+.brand-item{
+  display:flex;align-items:center;justify-content:center;
+  padding:0 2.5rem;border-right:1px solid var(--border);min-width:160px;
+}
+.brand-item img{
+  height:36px;object-fit:contain;
+  filter:grayscale(1) opacity(.4);
+  transition:opacity .3s filter .3s;
+}
+.brand-item:hover img{opacity:.9;filter:grayscale(0);}
+/* text fallback */
+.brand-text{
+  font-family:'Playfair Display',serif;
+  font-size:.95rem;color:rgba(255,255,255,.3);
+  white-space:nowrap;letter-spacing:.06em;
+  transition:color .3s;
+}
+.brand-item:hover .brand-text{color:var(--gold);}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ════════════════════════════════
+   ABOUT SECTION
+════════════════════════════════ */
+.about-section{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.about-images{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.about-img{
+  overflow:hidden;position:relative;
+}
+.about-img img{
+  width:100%;height:240px;object-fit:cover;display:block;
+  transition:transform .6s;filter:brightness(.8);
+}
+.about-img:hover img{transform:scale(1.04);}
+.about-img.tall img{height:310px;}
+.about-text .sec-title{margin-bottom:1.2rem;}
+.about-text p{
+  font-size:.9rem;color:var(--text2);line-height:1.9;margin-bottom:1rem;
+}
+.about-stats{
+  display:flex;gap:3rem;margin-top:2rem;
+  padding-top:2rem;border-top:1px solid var(--border);
+}
+.stat-val{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;font-weight:700;color:var(--gold);line-height:1;
+}
+.stat-key{
+  font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text3);margin-top:.3rem;
+}
+
+/* ════════════════════════════════
+   TESTIMONIALS
+════════════════════════════════ */
+.testimonials-bg{background:var(--bg);}
+.test-subhead{
+  font-size:.88rem;color:var(--text3);margin-top:.5rem;
+}
+.test-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:1.2rem;
+}
+.test-card{
+  background:var(--bg2);border:1px solid var(--border);
+  padding:2rem;position:relative;overflow:hidden;
+  transition:border-color .3s;
+}
+.test-card:hover{border-color:var(--border2);}
+.quote-mark{
+  font-family:'Playfair Display',serif;
+  font-size:5rem;line-height:.8;color:var(--gold);
+  opacity:.15;position:absolute;top:1rem;left:1.5rem;
+  pointer-events:none;
+}
+.test-text{
+  font-size:.88rem;color:var(--text2);line-height:1.85;
+  margin-bottom:1.5rem;padding-top:1.2rem;font-style:italic;
+}
+.test-author{display:flex;align-items:center;gap:.9rem;}
+.test-avatar img{
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--border2);object-fit:cover;
+}
+.test-name{font-size:.88rem;font-weight:600;color:var(--text);}
+.test-role{font-size:.72rem;color:var(--text3);}
+.stars{color:var(--gold);font-size:.72rem;margin-bottom:3px;letter-spacing:2px;}
+
+/* ════════════════════════════════
+   CONTACT
+════════════════════════════════ */
+.contact-bg{background:var(--bg2);border-top:1px solid var(--border);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;}
+.contact-info-item{
+  display:flex;gap:1rem;align-items:flex-start;
+  margin-bottom:1.5rem;
+}
+.contact-icon{
+  width:44px;height:44px;flex-shrink:0;
+  background:var(--bg3);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;
+}
+.contact-label{
+  font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.3rem;
+}
+.contact-val{font-size:.88rem;color:var(--text2);line-height:1.7;}
+.map-wrap{
+  border:1px solid var(--border);overflow:hidden;
+  margin-top:1.5rem;
+}
+.map-wrap iframe{width:100%;height:220px;border:0;display:block;filter:grayscale(1) brightness(.85);}
+/* form */
+.form-box{background:var(--bg3);border:1px solid var(--border);padding:2.5rem;}
+.form-box h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;color:var(--text);margin-bottom:.3rem;
+}
+.form-box .sub{font-size:.82rem;color:var(--text3);margin-bottom:1.8rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.fg{margin-bottom:1rem;}
+.fg label{
+  display:block;font-size:.68rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text3);margin-bottom:.4rem;
+}
+.fg input,.fg textarea,.fg select{
+  width:100%;padding:.72rem .9rem;
+  background:#fff;border:1px solid var(--border);
+  color:var(--text);font-family:'Raleway',sans-serif;font-size:.88rem;
+  outline:none;transition:border-color .3s;
+  -webkit-appearance:none;
+}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--text3);}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--gold);}
+.fg select option{background:#fff;color:var(--text);}
+.fg textarea{resize:vertical;min-height:90px;}
+.submit-btn{
+  width:100%;padding:.88rem;margin-top:.3rem;
+  background:var(--gold);color:var(--bg);
+  font-family:'Raleway',sans-serif;font-size:.75rem;
+  font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  border:2px solid var(--gold);cursor:pointer;transition:all .3s;
+}
+.submit-btn:hover{background:transparent;color:var(--gold);}
+.success-msg{
+  display:none;margin-top:1rem;padding:1rem;
+  background:rgba(201,168,92,.1);border:1px solid rgba(201,168,92,.3);
+  color:var(--gold);font-size:.84rem;text-align:center;
+}
+
+/* ════════════════════════════════
+   FOOTER
+════════════════════════════════ */
+footer{
+  background:#1a120a;
+  border-top:1px solid rgba(201,168,92,0.2);
+  padding:4rem 2rem 2rem;
+}
+.footer-grid{
+  max-width:1320px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;
+  padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.footer-brand .logo{color:#f0ece4;font-size:1.4rem;}
+.footer-brand .logo em{color:var(--gold);}
+.footer-brand p{
+  font-size:.82rem;color:rgba(240,236,228,0.5);line-height:1.8;
+  margin:1rem 0 1.4rem;
+}
+.socials{display:flex;gap:.7rem;}
+.soc{
+  width:34px;height:34px;
+  border:1px solid rgba(201,168,92,0.25);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(201,168,92,0.6);cursor:pointer;font-size:.7rem;
+  transition:all .3s;text-decoration:none;
+}
+.soc:hover{border-color:var(--gold);color:var(--gold);}
+.footer-col h4{
+  font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.2rem;
+}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:.55rem;}
+.footer-col li a,.footer-col li span{
+  font-size:.82rem;color:rgba(240,236,228,0.45);
+  text-decoration:none;cursor:pointer;transition:color .25s;
+}
+.footer-col li a:hover,.footer-col li span:hover{color:var(--gold);}
+.footer-bottom{
+  max-width:1320px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:2rem;flex-wrap:wrap;gap:1rem;
+}
+.footer-bottom p{font-size:.74rem;color:rgba(240,236,228,0.3);}
+.footer-bottom a{font-size:.74rem;color:rgba(240,236,228,0.3);text-decoration:none;margin-left:1rem;transition:color .25s;}
+.footer-bottom a:hover{color:var(--gold);}
+
+/* ════════════════════════════════
+   SHOP PAGE
+════════════════════════════════ */
+.shop-header{
+  padding:5rem 2rem 3rem;
+  background:var(--bg3);
+  border-bottom:1px solid var(--border);
+  margin-top:68px;
+}
+.shop-header-inner{max-width:1320px;margin:0 auto;}
+.breadcrumb{
+  display:flex;gap:.5rem;align-items:center;
+  font-size:.72rem;color:var(--text3);margin-bottom:1rem;
+}
+.breadcrumb span{cursor:pointer;transition:color .25s;}
+.breadcrumb span:hover{color:var(--gold);}
+.breadcrumb .sep{opacity:.4;}
+.breadcrumb .cur{color:var(--text2);}
+.shop-header h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3rem);
+  color:var(--text);font-weight:600;margin-bottom:.4rem;
+}
+.shop-header p{font-size:.88rem;color:var(--text3);}
+
+.filter-bar{
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  position:sticky;top:68px;z-index:10;
+}
+.filter-inner{
+  max-width:1320px;margin:0 auto;
+  display:flex;gap:0;overflow-x:auto;
+  scrollbar-width:none;
+}
+.filter-inner::-webkit-scrollbar{display:none;}
+.filter-btn{
+  flex-shrink:0;
+  padding:1rem 1.4rem;
+  font-family:'Raleway',sans-serif;font-size:.72rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text3);background:none;border:none;
+  border-bottom:2px solid transparent;cursor:pointer;
+  transition:all .25s;white-space:nowrap;
+}
+.filter-btn:hover{color:var(--text);}
+.filter-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+
+.shop-grid-wrap{
+  max-width:1320px;margin:0 auto;
+  padding:2.5rem 2rem 5rem;
+}
+.shop-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1px;
+  
+}
+.product-card{
+  background:var(--bg2);
+  cursor:pointer;transition:background .3s;
+  display:flex;flex-direction:column;
+}
+.product-card:hover{background:var(--bg3);}
+.product-img-box{
+  position:relative;overflow:hidden;
+  height:220px;
+  background:var(--bg3);
+  display:flex;align-items:center;justify-content:center;
+}
+.product-img-box img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .5s;filter:brightness(.85);
+}
+.product-card:hover .product-img-box img{transform:scale(1.04);}
+.product-img-box .emoji-placeholder{
+  font-size:5rem;
+  transition:transform .5s;
+}
+.product-card:hover .emoji-placeholder{transform:scale(1.08);}
+.prod-badge{
+  position:absolute;top:.8rem;left:.8rem;
+  background:var(--gold);color:var(--bg);
+  font-size:.62rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;padding:.22rem .7rem;
+}
+.prod-badge.new{background:var(--white);color:var(--bg);}
+.product-body{padding:1.4rem;flex:1;display:flex;flex-direction:column;}
+.product-cat{
+  font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.4rem;
+}
+.product-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;color:var(--text);
+  margin-bottom:.6rem;font-weight:500;
+}
+.product-desc{
+  font-size:.8rem;color:var(--text3);line-height:1.7;
+  margin-bottom:1rem;flex:1;
+}
+.product-cta{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:1rem;border-top:1px solid var(--border);
+}
+.cta-text{
+  font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);
+}
+.cta-arrow{
+  width:30px;height:30px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-size:.85rem;
+  transition:all .3s;
+}
+.product-card:hover .cta-arrow{
+  background:var(--gold);color:var(--bg);border-color:var(--gold);
+}
+
+/* ════════════════════════════════
+   PRODUCT DETAIL PAGE
+════════════════════════════════ */
+.detail-wrap{margin-top:68px;}
+.detail-breadcrumb{
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:.9rem 2rem;
+}
+.detail-breadcrumb .inner{max-width:1320px;margin:0 auto;}
+
+.detail-main{
+  max-width:1320px;margin:0 auto;
+  padding:3rem 2rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;
+}
+/* left: image */
+.detail-img-main{
+  background:var(--bg2);border:1px solid var(--border);
+  height:420px;display:flex;align-items:center;
+  justify-content:center;position:relative;overflow:hidden;
+}
+.detail-img-main .big-emoji{font-size:9rem;}
+.detail-img-badge{
+  position:absolute;top:1rem;left:1rem;
+  background:var(--gold);color:var(--bg);
+  font-size:.65rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.25rem .8rem;
+}
+.detail-thumbs{display:flex;gap:.7rem;margin-top:.8rem;}
+.thumb{
+  width:76px;height:76px;
+  background:var(--bg2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;cursor:pointer;transition:border-color .25s;
+}
+.thumb.active,.thumb:hover{border-color:var(--gold);}
+
+/* right: info */
+.detail-cat-tag{
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.6rem;display:block;
+}
+.detail-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3vw,2.4rem);
+  font-weight:600;color:var(--text);
+  margin-bottom:.5rem;
+}
+.detail-price{
+  font-size:.9rem;color:var(--text2);
+  margin-bottom:1.4rem;
+  padding-bottom:1.4rem;border-bottom:1px solid var(--border);
+}
+.detail-desc{
+  font-size:.9rem;color:var(--text2);
+  line-height:1.9;margin-bottom:1.6rem;
+}
+.detail-feats h4{
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:.8rem;
+}
+.feat-list{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.6rem;}
+.feat-list li{
+  font-size:.85rem;color:var(--text2);
+  display:flex;align-items:flex-start;gap:.7rem;
+}
+.feat-list li::before{
+  content:'—';color:var(--gold);
+  flex-shrink:0;font-size:.8rem;
+}
+.detail-brands-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem;}
+.brand-pill{
+  padding:.28rem .9rem;
+  border:1px solid var(--border);
+  font-size:.68rem;letter-spacing:.06em;color:var(--text3);
+  transition:all .25s;cursor:default;
+}
+.brand-pill:hover{border-color:var(--gold);color:var(--gold);}
+.detail-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn-enquire{
+  flex:1;padding:.85rem 1.2rem;
+  background:var(--gold);color:var(--bg);
+  font-family:'Raleway',sans-serif;font-size:.73rem;
+  font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  border:2px solid var(--gold);cursor:pointer;transition:all .3s;
+}
+.btn-enquire:hover{background:transparent;color:var(--gold);}
+.btn-wa{
+  flex:1;padding:.85rem 1.2rem;
+  background:transparent;color:#25d366;
+  font-family:'Raleway',sans-serif;font-size:.73rem;
+  font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  border:1px solid #25d366;cursor:pointer;transition:all .3s;
+}
+.btn-wa:hover{background:#25d366;color:#fff;}
+
+/* enquiry section */
+.enq-section{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  padding:4.5rem 2rem;
+}
+.enq-inner{
+  max-width:1320px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;align-items:start;
+}
+.enq-info .sec-title{margin-bottom:1rem;}
+.enq-info p{font-size:.88rem;color:var(--text2);line-height:1.85;margin-bottom:1.5rem;}
+.enq-points{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.enq-points li{
+  font-size:.84rem;color:var(--text2);
+  display:flex;align-items:center;gap:.7rem;
+}
+.enq-points li::before{content:'✦';color:var(--gold);font-size:.6rem;}
+
+/* related */
+.related-section{
+  padding:4rem 2rem;background:var(--bg);
+  border-top:1px solid var(--border);
+}
+.related-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:1px;
+  margin-top:2rem;
+}
+
+/* ════════════════════════════════
+   WHATSAPP FLOAT
+════════════════════════════════ */
+.wa-float{
+  position:fixed;bottom:1.8rem;right:1.8rem;
+  width:52px;height:52px;background:#25d366;
+  border-radius:50%;z-index:999;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;text-decoration:none;
+  box-shadow:0 4px 20px rgba(37,211,102,.3);
+  transition:transform .3s;
+}
+.wa-float:hover{transform:scale(1.1);}
+.wa-float svg{width:26px;height:26px;fill:#fff;}
+
+/* ════════════════════════════════
+   RESPONSIVE
+════════════════════════════════ */
+@media(max-width:1024px){
+  .about-grid{grid-template-columns:1fr;}
+  .detail-main,.enq-inner{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .about-images{display:none;}
+  .form-row{grid-template-columns:1fr;}
+  .hero-content h1{font-size:2.4rem;}
+}
+
+/* ── HERO QUICK FORM ── */
+.hero-form-wrap{
+  margin-top:2rem;width:100%;max-width:800px;
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.22);
+  padding:1.2rem 1.4rem;
+}
+.hero-form-label{
+  font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);margin-bottom:.8rem;display:block;text-align:left;
+}
+.hero-form-row{display:flex;gap:.6rem;flex-wrap:wrap;}
+.hero-form-row input,
+.hero-form-row select{
+  flex:1;min-width:130px;padding:.68rem .9rem;
+  background:rgba(255,255,255,.92);border:none;outline:none;
+  font-family:'Raleway',sans-serif;font-size:.82rem;color:#1a1209;
+}
+.hero-form-row select{cursor:pointer;}
+.hero-form-row select option{background:#fff;color:#1a1209;}
+.hero-form-btn{
+  flex-shrink:0;padding:.68rem 1.5rem;
+  background:var(--gold);color:#1a1209;
+  font-family:'Raleway',sans-serif;font-size:.73rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;
+  white-space:nowrap;transition:background .3s;
+}
+.hero-form-btn:hover{background:var(--gold2);}
+.hero-form-ok{
+  display:none;color:var(--gold2);font-size:.8rem;
+  margin-top:.5rem;text-align:left;letter-spacing:.05em;
+}
+@media(max-width:600px){
+  .hero-form-row{flex-direction:column;}
+}
+
+/* ── PRODUCT CARD IMAGES ── */
+.product-img-box img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;}
+.product-card:hover .product-img-box img{transform:scale(1.06);}
+.cat-img-real{width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px solid var(--border);margin:0 auto 1rem;transition:border-color .3s;}
+.cat-img-real img{width:100%;height:100%;object-fit:cover;}
+.cat-card:hover .cat-img-real{border-color:var(--gold);}
+</style>
+</head>
+<body>
+
+<!-- ───────── NAV ───────── -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="goPage('home')">Raj <em>Furnishing</em></div>
+    <ul class="nav-links">
+      <li><a id="nav-home" class="active" onclick="goPage('home')">Home</a></li>
+      <li><a id="nav-shop" onclick="goPage('shop')">Shop</a></li>
+      <li><a onclick="goSection('about')">About</a></li>
+      <li><a onclick="goSection('contact')">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="goSection('contact')">Submit Enquiry</button>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-video">
+    <!-- ✏️ Replace YOUR_VIDEO.mp4 with your actual video file -->
+    <video id="heroVideo" autoplay muted loop playsinline
+      poster="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?w=1800&q=80">
+      <source src="YOUR_VIDEO.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <span class="hero-badge">Interior Perfection</span>
+    <h1>Elevate Your Space<br><em>With Raj Furnishing</em></h1>
+    <p>Discover our curated collection of premium curtains, blinds, wallpapers, and mattresses designed for luxury living.</p>
+    <div>
+      <button class="btn-hero" onclick="goSection('contact')">Submit Enquiry</button>
+      <button class="btn-hero-out" onclick="goPage('shop')">Explore Collection</button>
+    </div>
+    <!-- HERO QUICK FORM -->
+    <div class="hero-form-wrap">
+      <span class="hero-form-label">✦ Quick Enquiry — We'll call you back within 2 hours</span>
+      <div class="hero-form-row">
+        <input type="text" id="hfName" placeholder="Your Full Name">
+        <input type="tel" id="hfPhone" placeholder="+91 Mobile Number">
+        <select id="hfProduct">
+          <option value="">Select Product</option>
+          <option>Curtains</option><option>Window Blinds</option>
+          <option>Wallpaper</option><option>Mattresses</option>
+          <option>Sofas</option><option>Flooring</option>
+          <option>Bedsheet</option><option>Cushions</option>
+          <option>Rugs</option><option>Towels</option>
+          <option>Comforters</option><option>Pillows</option>
+          <option>Blankets</option><option>Doormat</option>
+          <option>Yoga Mats</option><option>Other</option>
+        </select>
+        <button class="hero-form-btn" onclick="submitHeroForm()">Get Quote →</button>
+      </div>
+      <div class="hero-form-ok" id="hfOk">✓ Received! Our team will contact you shortly.</div>
+    </div>
+  </div>
+  <button class="vid-ctrl" id="vidCtrl">
+    <svg id="pIcon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+    <svg id="plIcon" viewBox="0 0 24 24" style="display:none"><polygon points="5,3 19,12 5,21"/></svg>
+  </button>
+  <div class="scroll-down"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" style="background:var(--bg);padding-top:4.5rem;">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-label">Premium Collections</span>
+        <h2 class="sec-title">Shop by Category</h2>
+      </div>
+      <button class="link-gold" onclick="goPage('shop')">View All</button>
+    </div>
+    <div class="cat-grid" id="homeCats"></div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands-wrap">
+  <div class="brands-label">Trusted by Premium Brands</div>
+  <div style="overflow:hidden">
+    <div class="brands-track" id="brandsTrack"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section about-section" id="about" style="background:var(--bg3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="wrap about-grid">
+    <div class="about-images">
+      <div style="display:flex;flex-direction:column;gap:.8rem;">
+        <div class="about-img tall">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4f9d?w=600&q=80" alt="Furnishing">
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.8rem;padding-top:2rem;">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1528458909336-e7a0adfed0a5?w=600&q=80" alt="Fabrics">
+        </div>
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?w=600&q=80" alt="Curtains">
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="sec-label">Since 2010</span>
+      <h2 class="sec-title">Crafting Homes,<br><em>One Detail at a Time.</em></h2>
+      <p style="margin-top:1rem">Welcome to <strong style="color:var(--white)">Raj Furnishing</strong>. We are a premium home furnishing store dedicated to transforming houses into homes with our curated collection of curtains, blinds, wallpapers, and mattresses.</p>
+      <p>At Raj Furnishing, we understand that choosing the right furnishings isn't just about covering windows — it's about setting the mood for your entire space. Whether you need blackout curtains for restful sleep or sheer elegance for your living room, we guide you through every texture, color, and style.</p>
+      <p>We believe in transparent pricing and honest advice. No hidden costs, just premium decor solutions tailored to your budget and style.</p>
+      <div class="about-stats">
+        <div><div class="stat-val">500+</div><div class="stat-key">Happy Clients</div></div>
+        <div><div class="stat-val">150+</div><div class="stat-key">Premium Fabrics</div></div>
+        <div><div class="stat-val">15+</div><div class="stat-key">Years Experience</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials-bg">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-label">Customer Reviews</span>
+        <h2 class="sec-title">What Our Customers Say</h2>
+        <p class="test-subhead">Real reviews from our valued customers.</p>
+      </div>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="quote-mark">"</div>
+        <p class="test-text">Delivery was super fast, and the quality of the Sleepwell mattress is exactly what I needed for my back pain.</p>
+        <div class="test-author">
+          <div class="test-avatar"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Amit"></div>
+          <div><div class="stars">★★★★★</div><div class="test-name">Amit Sharma</div><div class="test-role">Homeowner</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="quote-mark">"</div>
+        <p class="test-text">Found the perfect D'Decor curtains. The fabric quality is top-notch and looks very premium in my living room.</p>
+        <div class="test-author">
+          <div class="test-avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Priya"></div>
+          <div><div class="stars">★★★★★</div><div class="test-name">Priya Kapoor</div><div class="test-role">Designer</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="quote-mark">"</div>
+        <p class="test-text">Staff helped me choose between Kurlon and KC. Delivery took one extra day, but the product is perfect.</p>
+        <div class="test-author">
+          <div class="test-avatar"><img src="https://randomuser.me/api/portraits/men/86.jpg" alt="Rahul"></div>
+          <div><div class="stars">★★★★★</div><div class="test-name">Rahul Verma</div><div class="test-role">Pune</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="quote-mark">"</div>
+        <p class="test-text">Best sleep I've had in years. The showroom has a lot of variety. I bought a memory foam set and pillows.</p>
+        <div class="test-author">
+          <div class="test-avatar"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Sneha"></div>
+          <div><div class="stars">★★★★★</div><div class="test-name">Sneha Reddy</div><div class="test-role">Engineer</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="quote-mark">"</div>
+        <p class="test-text">Excellent customer service. The Spaces bedsheets I bought are super soft and wash well.</p>
+        <div class="test-author">
+          <div class="test-avatar"><img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Vikram"></div>
+          <div><div class="stars">★★★★★</div><div class="test-name">Vikram M.</div><div class="test-role">Business Owner</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="quote-mark">"</div>
+        <p class="test-text">Value for money! I compared prices online, and their deal was actually better. Very satisfied.</p>
+        <div class="test-author">
+          <div class="test-avatar"><img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Anjali"></div>
+          <div><div class="stars">★★★★★</div><div class="test-name">Anjali Das</div><div class="test-role">Teacher</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-bg" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-label">Get In Touch</span>
+        <h2 class="sec-title">Visit &amp; Contact Us</h2>
+        <p style="font-size:.88rem;color:var(--text3);margin-top:.5rem">Get in touch for custom decor solutions</p>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-item"><div class="contact-icon">📍</div><div><div class="contact-label">Our Store</div><div class="contact-val">Raj Furnishing, Main Market<br>Your City, Maharashtra</div></div></div>
+        <div class="contact-info-item"><div class="contact-icon">📞</div><div><div class="contact-label">Call Us</div><div class="contact-val">+91 XXXXX XXXXX<br>+91 XXXXX XXXXX</div></div></div>
+        <div class="contact-info-item"><div class="contact-icon">✉️</div><div><div class="contact-label">Email</div><div class="contact-val">rajfurnishing@gmail.com</div></div></div>
+        <div class="contact-info-item"><div class="contact-icon">🕐</div><div><div class="contact-label">Hours</div><div class="contact-val">Mon–Sat: 10 AM – 8 PM<br>Sunday: 11 AM – 6 PM</div></div></div>
+        <div class="map-wrap">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3780.170901977022!2d73.7383521!3d18.6563254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bb13765a3f8d%3A0xffd6f3419fa4a008!2sLa%20Vella%20Home%20Decor%20Store!5e0!3m2!1sen!2sin!4v1763705632366" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="form-box">
+        <h3>Send us a Message</h3>
+        <p class="sub">We'll get back to you within 24 hours</p>
+        <div class="form-row">
+          <div class="fg"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+          <div class="fg"><label>Mobile Number</label><input type="tel" placeholder="+91 98765 43210"></div>
+        </div>
+        <div class="fg"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+        <div class="fg"><label>Message</label><textarea placeholder="Tell us about your requirements..."></textarea></div>
+        <button class="submit-btn" onclick="submitHome(this)">Send Message</button>
+        <div class="success-msg" id="homeSuccess">✓ Thank you! We'll contact you soon.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Raj <em>Furnishing</em></div>
+      <p>Elevating homes with premium decor, custom furnishings, and timeless elegance. Designed for comfort, crafted for style.</p>
+      <div class="socials">
+        <a class="soc" href="#" title="Facebook">f</a>
+        <a class="soc" href="#" title="Instagram">in</a>
+        <a class="soc" href="#" title="YouTube">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><span onclick="goPage('home')">Home</span></li>
+        <li><span onclick="goSection('about')">About Us</span></li>
+        <li><span onclick="goPage('shop')">All Products</span></li>
+        <li><span onclick="goSection('contact')">Contact Us</span></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><span onclick="openProd(0)">Curtains &amp; Drapes</span></li>
+        <li><span onclick="openProd(1)">Window Blinds</span></li>
+        <li><span onclick="openProd(3)">Mattresses</span></li>
+        <li><span onclick="openProd(4)">Sofa Fabrics</span></li>
+        <li><span onclick="openProd(5)">Flooring</span></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><span>Raj Furnishing, Main Market, Your City</span></li>
+        <li><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></li>
+        <li><a href="mailto:rajfurnishing@gmail.com">rajfurnishing@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Copyright © 2026 Raj Furnishing. All Rights Reserved.</p>
+    <div><a href="#">Terms &amp; Conditions</a><a href="#">Privacy Policy</a></div>
+  </div>
+</footer>
+
+</div><!-- /home page -->
+
+
+<!-- ═══════════════════════════════════════════
+     SHOP PAGE
+═══════════════════════════════════════════ -->
+<div id="page-shop" class="page">
+
+<div class="shop-header">
+  <div class="shop-header-inner">
+    <div class="breadcrumb">
+      <span onclick="goPage('home')">Home</span>
+      <span class="sep">/</span>
+      <span class="cur">Shop</span>
+    </div>
+    <h1>All Products</h1>
+    <p>Browse our complete collection of premium home furnishing products</p>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <div class="filter-inner" id="filterBar"></div>
+</div>
+
+<div class="shop-grid-wrap">
+  <div class="shop-grid" id="shopGrid"></div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Raj <em>Furnishing</em></div>
+      <p>Elevating homes with premium decor and timeless elegance.</p>
+      <div class="socials"><a class="soc" href="#">f</a><a class="soc" href="#">in</a><a class="soc" href="#">▶</a></div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><span onclick="goPage('home')">Home</span></li><li><span onclick="goPage('shop')">Shop</span></li><li><span onclick="goSection('contact')">Contact</span></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><span>+91 XXXXX XXXXX</span></li><li><span>rajfurnishing@gmail.com</span></li></ul></div>
+    <div class="footer-col"></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Raj Furnishing. All Rights Reserved.</p></div>
+</footer>
+
+</div><!-- /shop page -->
+
+
+<!-- ═══════════════════════════════════════════
+     PRODUCT DETAIL PAGE
+═══════════════════════════════════════════ -->
+<div id="page-detail" class="page">
+<div class="detail-wrap">
+
+  <!-- breadcrumb -->
+  <div class="detail-breadcrumb">
+    <div class="inner">
+      <div class="breadcrumb">
+        <span onclick="goPage('home')">Home</span>
+        <span class="sep">/</span>
+        <span onclick="goPage('shop')">Shop</span>
+        <span class="sep">/</span>
+        <span class="cur" id="dBreadcrumb">Product</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- product main -->
+  <div class="detail-main">
+    <!-- left -->
+    <div>
+      <div class="detail-img-main" id="dMainImg">
+      </div>
+      <div class="detail-thumbs" id="dThumbs"></div>
+    </div>
+    <!-- right -->
+    <div>
+      <span class="detail-cat-tag" id="dCat"></span>
+      <h1 class="detail-title" id="dTitle"></h1>
+      <div class="detail-price" id="dPrice"></div>
+      <p class="detail-desc" id="dDesc"></p>
+      <div class="detail-feats">
+        <h4>Key Features</h4>
+        <ul class="feat-list" id="dFeats"></ul>
+      </div>
+      <div style="margin-bottom:1.8rem">
+        <div style="font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:.7rem">Available Brands</div>
+        <div class="detail-brands-row" id="dBrands"></div>
+      </div>
+      <div class="detail-actions">
+        <button class="btn-enquire" onclick="scrollToEnq()">Send Enquiry</button>
+        <button class="btn-wa" onclick="openWA()">💬 WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENQUIRY SECTION -->
+  <div class="enq-section" id="enqSec">
+    <div class="enq-inner">
+      <div class="enq-info">
+        <span class="sec-label">Quick Enquiry</span>
+        <h2 class="sec-title">Interested in<br><em id="enqProdName">this Product?</em></h2>
+        <p style="margin-top:1rem">Fill in the form and our team will get back to you with pricing, availability, and installation details within 24 hours.</p>
+        <ul class="enq-points">
+          <li>Free home visit &amp; measurement</li>
+          <li>Best price guarantee</li>
+          <li>Professional installation included</li>
+          <li>1-year product warranty</li>
+          <li>Cash, card &amp; UPI accepted</li>
+        </ul>
+      </div>
+      <div class="form-box">
+        <h3>Send Enquiry</h3>
+        <p class="sub" id="enqSubLabel">for this product</p>
+        <div class="form-row">
+          <div class="fg"><label>Full Name *</label><input id="eName" type="text" placeholder="Your full name"></div>
+          <div class="fg"><label>Mobile Number *</label><input id="ePhone" type="tel" placeholder="+91 98765 43210"></div>
+        </div>
+        <div class="fg"><label>Email Address</label><input id="eEmail" type="email" placeholder="your@email.com"></div>
+        <div class="fg"><label>Product</label><input id="eProd" type="text" readonly style="cursor:default;opacity:.7"></div>
+        <div class="fg"><label>Requirement Type</label>
+          <select id="eReq">
+            <option value="">Select requirement</option>
+            <option>Pricing Enquiry</option>
+            <option>Custom Size / Measurement</option>
+            <option>Home Visit Request</option>
+            <option>Product Availability</option>
+            <option>Bulk Order</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg"><label>Additional Message</label><textarea id="eMsg" placeholder="Room size, color preference, budget, etc."></textarea></div>
+        <button class="submit-btn" onclick="submitEnq()">Send Enquiry Now</button>
+        <div class="success-msg" id="enqSuccess">✓ Enquiry sent! Our team will contact you within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RELATED PRODUCTS -->
+  <div class="related-section">
+    <div class="wrap">
+      <span class="sec-label">You May Also Like</span>
+      <h2 class="sec-title">Related Products</h2>
+      <div class="related-grid" id="relGrid"></div>
+    </div>
+  </div>
+
+</div>
+</div><!-- /detail page -->
+
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/91XXXXXXXXXX" class="wa-float" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+
+<script>
+/* ════════════════════════════
+   PRODUCT DATA
+════════════════════════════ */
+const PRODUCTS = [
+  { id:0,  name:"Curtain",           img:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80",
+    cat:"Window",     badge:"Best Seller",
+    price:"₹499 – ₹4,999 per panel",
+    desc:"Transform any room with our luxurious curtain collection. Crafted from premium fabrics including silk, velvet, linen, and blackout materials — available in hundreds of colors, patterns, and lengths.",
+    feats:["Sheer, Blackout & Thermal options","Custom sizes & stitching available","Floral, stripes, solid, embroidered prints","Suitable for living room, bedroom & office","Machine-washable fabrics available"],
+    brands:["Bombay Dyeing","D'Decor","KC Fabrics","Excel"],
+    related:[1,6,7] },
+  { id:1,  name:"Window Blinds",     img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80",
+    cat:"Window",     badge:"Premium",
+    price:"₹999 – ₹6,999 per window",
+    desc:"Elevate your windows with our premium blinds. From sleek roller blinds to classic venetian and stylish zebra blinds — perfect light control and privacy for every room.",
+    feats:["Roller, Venetian, Roman, Zebra & Vertical","Light filtering & blackout options","Motorized blinds available","Custom measurement & installation included","UV-resistant & easy to clean"],
+    brands:["Nu Homes","KC Fabrics","Excel"],
+    related:[0,16,2] },
+  { id:2,  name:"Wallpaper",         img:"https://images.unsplash.com/photo-1615873968403-89e068629265?w=600&q=80",
+    cat:"Décor",      badge:"Trending",
+    price:"₹799 – ₹3,999 per roll",
+    desc:"Redefine your walls with our stunning wallpaper collection. From minimalist textures to bold botanical prints — durable, easy to apply, with a premium finish that lasts for years.",
+    feats:["Washable & moisture-resistant","Self-adhesive & paste-the-wall types","3D, textured, floral, geometric designs","Professional installation service available","Suitable for all rooms including bathrooms"],
+    brands:["D'Decor","Portico"],
+    related:[0,5,8] },
+  { id:3,  name:"Mattresses",        img:"https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80",
+    cat:"Bedroom",    badge:"Top Pick",
+    price:"₹4,999 – ₹49,999",
+    desc:"Sleep better every night with our premium mattress collection — orthopedic support, memory foam comfort, and natural latex options for superior spinal alignment and temperature regulation.",
+    feats:["Memory foam, Bonnel spring & Latex","Orthopaedic & back pain relief mattresses","All standard sizes (Single to King)","5–10 year manufacturer warranty","Free home delivery & setup"],
+    brands:["Kurlon","Sleepwell","Portico"],
+    related:[12,14,9] },
+  { id:4,  name:"sofas",             img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80",
+    cat:"Living Room", badge:"",
+    price:"₹299 – ₹899 per meter",
+    desc:"Discover premium sofa fabrics in velvet, chenille, cotton, and synthetic blends — a variety of textures and patterns to suit every style and budget. Custom cutting & stitching available.",
+    feats:["Velvet, Chenille, Linen & Synthetic","Stain-resistant & easy-to-clean","Wide range of colors and patterns","Suitable for sofas, chairs & daybeds","Custom cutting & stitching available"],
+    brands:["KC Fabrics","D'Decor"],
+    related:[7,8,0] },
+  { id:5,  name:"Flooring",          img:"https://images.unsplash.com/photo-1562113530-57ba4c3fe434?w=600&q=80",
+    cat:"Flooring",   badge:"New",
+    price:"₹35 – ₹250 per sq.ft",
+    desc:"Give your home a stunning new look with laminate wood, luxurious vinyl planks, and elegant tiles — complete flooring solutions with professional installation service included.",
+    feats:["Laminate, Vinyl, SPC & Hardwood","Water-resistant & scratch-proof","50+ designs & finishes","Professional installation by expert team","Suitable for all rooms including kitchens"],
+    brands:["Excel","Nu Homes"],
+    related:[2,8,18] },
+  { id:6,  name:"Bedsheet",          img:"https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=80",
+    cat:"Bedroom",    badge:"",
+    price:"₹499 – ₹3,999 per set",
+    desc:"Experience luxury sleeping with premium bedsheets made from 100% cotton, satin, bamboo, and microfiber fabrics — supreme softness, breathability, and durability in vibrant colors.",
+    feats:["100% cotton, satin & microfiber","200–1000 thread count available","Anti-allergic & hypoallergenic","Pre-shrunk & colorfast","Set includes sheet, pillow covers & runner"],
+    brands:["Bombay Dyeing","Spaces","Portico"],
+    related:[3,13,14] },
+  { id:7,  name:"Cushions",          img:"https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=600&q=80",
+    cat:"Living Room", badge:"",
+    price:"₹199 – ₹1,499",
+    desc:"Add personality and comfort with our decorative cushion collection — plush velvet to embroidered and printed designs in a wide range of shapes, sizes, and fillings.",
+    feats:["Velvet, cotton, jute & silk covers","Hollow fibre, memory foam & feather fill","Reversible & removable cover designs","All standard sizes available","Customization for bulk orders"],
+    brands:["Spaces","D'Decor"],
+    related:[4,8,0] },
+  { id:8,  name:"Rugs",              img:"https://images.unsplash.com/photo-1600166898405-da9535204843?w=600&q=80",
+    cat:"Flooring",   badge:"",
+    price:"₹999 – ₹14,999",
+    desc:"Complete your room's look with our rug and carpet collection — handcrafted and machine-made options in Persian, contemporary, geometric, and abstract designs.",
+    feats:["Hand-knotted, tufted & flatweave","Anti-slip backing for safety","Stain & fade-resistant","All sizes (2×3 ft to 8×10 ft)","Easy to clean & maintain"],
+    brands:["D'Decor","Excel"],
+    related:[5,7,19] },
+  { id:9,  name:"Side Padding",      img:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&q=80",
+    cat:"Bedroom",    badge:"",
+    price:"₹799 – ₹2,999 per set",
+    desc:"Protect your mattress edges and add a premium touch with our side padding collection — high-density foam and premium fabric covers for comfort, edge support, and a neat appearance.",
+    feats:["High-density foam filling","Premium fabric & leather covers","Available in all bed sizes","Matching headboard options available","Easy to install & remove"],
+    brands:["Kurlon","Nu Homes"],
+    related:[3,6,12] },
+  { id:10, name:"Towel",             img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80",
+    cat:"Bath",       badge:"",
+    price:"₹199 – ₹999",
+    desc:"Wrap yourself in luxury with our premium towel collection — 100% Egyptian cotton and bamboo fibers, super absorbent, quick-drying, and incredibly soft for bathroom, gym, and spa.",
+    feats:["100% Egyptian cotton & bamboo","GSM range: 400–700","Highly absorbent & quick-dry","Colorfast & pre-shrunk","Bath, hand & face sizes"],
+    brands:["Bombay Dyeing","Spaces","Portico"],
+    related:[6,17,13] },
+  { id:11, name:"Comforters",        img:"https://images.unsplash.com/photo-1629140727571-9b5c6f6267b4?w=600&q=80",
+    cat:"Bedroom",    badge:"",
+    price:"₹1,499 – ₹7,999",
+    desc:"Stay warm and cozy with our luxurious comforter and quilt collection — lightweight summer quilts to heavy winter comforters in microfiber, down alternative, and cotton fillings.",
+    feats:["Microfiber, down alternative & cotton","All-season & winter-specific","Anti-allergic & dust mite resistant","Beautiful prints & solid colors","Machine washable"],
+    brands:["Bombay Dyeing","Spaces","Portico"],
+    related:[6,14,15] },
+  { id:12, name:"Mattress Protector",img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80",
+    cat:"Bedroom",    badge:"",
+    price:"₹599 – ₹2,999",
+    desc:"Extend the life of your mattress — waterproof, hypoallergenic, and breathable protectors guard against spills, dust mites, and allergens while adding comfort to your sleep.",
+    feats:["100% waterproof & breathable","Hypoallergenic & anti-dust mite","360° deep pocket — all mattress sizes","Machine washable","Noiseless & non-plastic feel"],
+    brands:["Kurlon","Sleepwell"],
+    related:[3,9,6] },
+  { id:13, name:"Doormat",           img:"https://images.unsplash.com/photo-1558618047-f4f8a0ea9c3e?w=600&q=80",
+    cat:"Entrance",   badge:"",
+    price:"₹199 – ₹1,499",
+    desc:"Make a great first impression with our premium doormat collection — coir, rubber, microfiber, and cotton options designed to trap dirt and moisture while welcoming your guests.",
+    feats:["Coir, rubber, cotton & microfiber","Non-slip rubber backing","Heavy-duty & weather-resistant","Easy to clean & maintain","Custom printing for bulk orders"],
+    brands:["Excel","Nu Homes"],
+    related:[18,8,5] },
+  { id:14, name:"Pillow",            img:"https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=600&q=80",
+    cat:"Bedroom",    badge:"",
+    price:"₹399 – ₹2,499",
+    desc:"Get the perfect night's sleep with our premium pillow collection — soft fiber-fill to orthopaedic memory foam and natural latex for every sleeping position and comfort preference.",
+    feats:["Memory foam, latex & fiber options","Orthopaedic cervical support","Cooling gel & temperature regulating","Anti-allergic & dust mite covers","Standard, queen & king sizes"],
+    brands:["Kurlon","Sleepwell","Portico"],
+    related:[3,12,11] },
+  { id:15, name:"Bedrunner",         img:"https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=600&q=80",
+    cat:"Bedroom",    badge:"",
+    price:"₹299 – ₹1,999",
+    desc:"Add a finishing touch to your bed with our elegant bed runner collection — velvet, jacquard, and embroidered textiles that complement any bedding and elevate your bedroom's aesthetic.",
+    feats:["Velvet, jacquard & embroidered","All standard bed widths","Coordinating pillow covers available","Machine washable","Premium hotel-style designs"],
+    brands:["D'Decor","Spaces"],
+    related:[6,7,11] },
+  { id:16, name:"Chik Blinds",       img:"https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=600&q=80",
+    cat:"Window",     badge:"Eco",
+    price:"₹799 – ₹3,499 per window",
+    desc:"Add natural and rustic charm to your windows with our bamboo and chik blinds — eco-friendly window treatments that provide excellent light filtering and organic warmth.",
+    feats:["100% natural bamboo & reed","Eco-friendly & sustainable","Light filtering & natural shade","Suitable for indoor & outdoor","Custom sizing available"],
+    brands:["Nu Homes","Excel"],
+    related:[1,0,2] },
+  { id:17, name:"Blankets",          img:"https://images.unsplash.com/photo-1580497988837-c2fe2f4c2f6a?w=600&q=80",
+    cat:"Bedroom",    badge:"",
+    price:"₹699 – ₹4,999",
+    desc:"Stay warm through every season — from lightweight cotton throws to heavy woollen and acrylic blankets offering superior warmth, softness, and durability for every climate.",
+    feats:["Cotton, acrylic, wool & sherpa","Lightweight to heavy warmth ratings","Beautiful colors and printed designs","Machine washable & durable","Single, double & king sizes"],
+    brands:["Bombay Dyeing","Spaces"],
+    related:[11,6,14] },
+  { id:18, name:"PVL Table Covers",  img:"https://images.unsplash.com/photo-1617695744014-7e6bb8fa74c3?w=600&q=80",
+    cat:"Kitchen",    badge:"",
+    price:"₹199 – ₹999 per meter",
+    desc:"Protect and beautify your dining table with our PVC/PVL table cover collection — waterproof, easy to wipe clean, and available in countless designs for everyday use and special occasions.",
+    feats:["100% waterproof & stain-resistant","Easy wipe-clean surface","Available by meter or custom cut","Transparent, printed & textured","Heat-resistant up to 80°C"],
+    brands:["Excel","Nu Homes"],
+    related:[13,8,7] },
+  { id:19, name:"bedbacks",          img:"https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80",
+    cat:"Bedroom",    badge:"",
+    price:"₹1,499 – ₹8,999",
+    desc:"Elevate your bedroom's headboard with our premium bed back collection — upholstered in luxurious fabrics and leather options, designed to complement any bed frame and interior style.",
+    feats:["Fabric, velvet & leatherette options","Wall-mounted & floor-standing types","Custom dimensions available","Co-ordinating side padding sets","Professional installation available"],
+    brands:["D'Decor","KC Fabrics"],
+    related:[9,6,15] },
+  { id:20, name:"Yoga Mats",         img:"https://images.unsplash.com/photo-1601925228088-b7ebf0e3c4b0?w=600&q=80",
+    cat:"Wellness",   badge:"",
+    price:"₹599 – ₹2,999",
+    desc:"Support your wellness journey with our premium yoga and exercise mat collection — natural rubber, TPE, and PVC materials offering superior grip, cushioning, and durability.",
+    feats:["Natural rubber, TPE & eco PVC","6mm cushioning for joint protection","Non-slip surface texture","Antimicrobial & sweat-resistant","Carry strap & bag included"],
+    brands:["Excel"],
+    related:[13,5,8] }
+];
+
+const BRANDS = [
+  { name:"Bombay Dyeing", img:"https://www.lavelladecor.com/brands/bombay.png" },
+  { name:"KC Fabrics",    img:"https://www.lavelladecor.com/brands/kc.jpg" },
+  { name:"Kurlon",        img:"https://www.lavelladecor.com/brands/kurlon.webp" },
+  { name:"Nu Homes",      img:"https://www.lavelladecor.com/brands/nuhomes.webp" },
+  { name:"Portico",       img:"https://www.lavelladecor.com/brands/portico.jpg" },
+  { name:"Excel",         img:"https://www.lavelladecor.com/brands/excel.png" },
+  { name:"D'Decor",       img:"https://www.lavelladecor.com/brands/Ddecor_logo.png" },
+  { name:"Spaces",        img:"https://www.lavelladecor.com/brands/spaces.webp" }
+];
+
+/* ════════════════════════════
+   PAGE ROUTING
+════════════════════════════ */
+let curPage = 'home';
+let shopFilter = 'All';
+
+function goPage(pg) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pg).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const nl = document.getElementById('nav-' + pg);
+  if (nl) nl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  curPage = pg;
+  if (pg === 'shop') renderShop();
+}
+
+function goSection(id) {
+  if (curPage !== 'home') {
+    goPage('home');
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 120);
+  } else {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+/* ════════════════════════════
+   RENDER HOME CATEGORIES
+════════════════════════════ */
+function renderHomeCats() {
+  const grid = document.getElementById('homeCats');
+  grid.innerHTML = PRODUCTS.map(p => `
+    <div class="cat-card" onclick="openProd(${p.id})">
+      <div class="cat-img-real">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+      </div>
+      <span class="cat-name">${p.name}</span>
+      <span class="cat-cta">Explore Collection</span>
+    </div>`).join('');
+}
+
+/* ════════════════════════════
+   RENDER BRANDS MARQUEE
+════════════════════════════ */
+function renderBrands() {
+  const track = document.getElementById('brandsTrack');
+  const doubled = [...BRANDS, ...BRANDS];
+  track.innerHTML = doubled.map(b => `
+    <div class="brand-item">
+      <img src="${b.img}" alt="${b.name}" title="${b.name}"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="brand-text" style="display:none">${b.name}</span>
+    </div>`).join('');
+}
+
+/* ════════════════════════════
+   RENDER SHOP
+════════════════════════════ */
+function renderShop(filter) {
+  if (filter !== undefined) shopFilter = filter;
+  const cats = ['All', ...new Set(PRODUCTS.map(p => p.cat))];
+
+  // filter bar
+  document.getElementById('filterBar').innerHTML = cats.map(c => `
+    <button class="filter-btn ${c === shopFilter ? 'active' : ''}"
+      onclick="renderShop('${c}')">${c}</button>`).join('');
+
+  const list = shopFilter === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.cat === shopFilter);
+
+  document.getElementById('shopGrid').innerHTML = list.map(p => `
+    <div class="product-card" onclick="openProd(${p.id})">
+      <div class="product-img-box">
+        ${p.badge ? `<div class="prod-badge">${p.badge}</div>` : ''}
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+      </div>
+      <div class="product-body">
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <p class="product-desc">${p.desc.substring(0, 85)}…</p>
+        <div class="product-cta">
+          <span class="cta-text">View Details &amp; Enquire</span>
+          <span class="cta-arrow">→</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+/* ════════════════════════════
+   OPEN PRODUCT DETAIL
+════════════════════════════ */
+function openProd(id) {
+  const p = PRODUCTS[id];
+  if (!p) return;
+
+  document.getElementById('dBreadcrumb').textContent = p.name;
+
+  // Main image
+  const dMain = document.getElementById('dMainImg');
+  dMain.innerHTML = `
+    ${p.badge ? `<div class="detail-img-badge">${p.badge}</div>` : ''}
+    <img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">`;
+
+  // Thumbs — product + related images
+  const thumbSrcs = [p.img, ...p.related.slice(0,3).map(r => PRODUCTS[r]?.img || p.img)];
+  document.getElementById('dThumbs').innerHTML = thumbSrcs.map((src, i) => `
+    <div class="thumb${i===0?' active':''}"
+      onclick="dMain.querySelector('img').src='${src}';this.parentNode.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));this.classList.add('active')">
+      <img src="${src}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+    </div>`).join('');
+
+  document.getElementById('dCat').textContent = p.cat;
+  document.getElementById('dTitle').textContent = p.name;
+  document.getElementById('dPrice').textContent = p.price;
+  document.getElementById('dDesc').textContent = p.desc;
+  document.getElementById('dFeats').innerHTML = p.feats.map(f => `<li>${f}</li>`).join('');
+  document.getElementById('dBrands').innerHTML = p.brands.map(b => `<span class="brand-pill">${b}</span>`).join('');
+
+  // enquiry pre-fill
+  document.getElementById('enqProdName').textContent = p.name + '?';
+  document.getElementById('enqSubLabel').textContent = 'for ' + p.name;
+  document.getElementById('eProd').value = p.name;
+
+  // related
+  document.getElementById('relGrid').innerHTML = p.related.map(rid => {
+    const rp = PRODUCTS[rid];
+    return `<div class="product-card" onclick="openProd(${rp.id});scrollTo({top:0,behavior:'smooth'})">
+      <div class="product-img-box" style="height:160px"><img src="${rp.img}" alt="${rp.name}" loading="lazy"></div>
+      <div class="product-body">
+        <div class="product-cat">${rp.cat}</div>
+        <div class="product-name">${rp.name}</div>
+        <div class="product-cta"><span class="cta-text">View Details</span><span class="cta-arrow">→</span></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // reset form
+  ['eName','ePhone','eEmail','eMsg'].forEach(i => { document.getElementById(i).value = ''; });
+  document.getElementById('eReq').selectedIndex = 0;
+  document.getElementById('enqSuccess').style.display = 'none';
+
+  goPage('detail');
+}
+
+function scrollToEnq() {
+  document.getElementById('enqSec').scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ════════════════════════════
+   FORM SUBMIT
+════════════════════════════ */
+function submitHeroForm() {
+  const name = document.getElementById('hfName').value.trim();
+  const phone = document.getElementById('hfPhone').value.trim();
+  if (!name || !phone) { alert('Please enter your name and mobile number.'); return; }
+  document.getElementById('hfOk').style.display = 'block';
+  document.getElementById('hfName').value = '';
+  document.getElementById('hfPhone').value = '';
+  document.getElementById('hfProduct').selectedIndex = 0;
+  setTimeout(() => { document.getElementById('hfOk').style.display = 'none'; }, 5000);
+}
+
+function submitHome(btn) {
+  btn.textContent = 'Message Sent ✓';
+  btn.style.background = 'transparent';
+  btn.style.color = 'var(--gold)';
+  document.getElementById('homeSuccess').style.display = 'block';
+  setTimeout(() => {
+    btn.textContent = 'Send Message';
+    btn.style.background = '';
+    btn.style.color = '';
+  }, 4000);
+}
+
+function submitEnq() {
+  const name = document.getElementById('eName').value.trim();
+  const phone = document.getElementById('ePhone').value.trim();
+  if (!name || !phone) { alert('Please enter your name and mobile number.'); return; }
+  const el = document.getElementById('enqSuccess');
+  el.style.display = 'block';
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function openWA() {
+  const prod = document.getElementById('eProd').value || 'your product';
+  const msg = encodeURIComponent(`Hello! I'm interested in ${prod} from Raj Furnishing. Please share more details.`);
+  window.open(`https://wa.me/91XXXXXXXXXX?text=${msg}`, '_blank');
+}
+
+/* ════════════════════════════
+   VIDEO CONTROL
+════════════════════════════ */
+const video = document.getElementById('heroVideo');
+const ctrl  = document.getElementById('vidCtrl');
+if (ctrl && video) {
+  ctrl.addEventListener('click', () => {
+    if (video.paused) { video.play(); pIcon.style.display=''; plIcon.style.display='none'; }
+    else { video.pause(); pIcon.style.display='none'; plIcon.style.display=''; }
+  });
+}
+
+/* ════════════════════════════
+   INIT
+════════════════════════════ */
+renderHomeCats();
+renderBrands();
+</script>
+</body>
+</html>
